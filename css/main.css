@@ -409,14 +409,6 @@ h3 {
   text-align: center;
 }
 
-h4 {
-  color: var(--text);
-  font-weight: bold;
-  margin-top: 1px;
-  margin-bottom: 1px;
-  margin-inline: 10%;
-}
-
 img {
   width: 100%;
   border-radius: 10px;
@@ -502,8 +494,18 @@ figcaption {
   text-align: left;
 }
 
+.textspalten2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
 .textspalten2 ul {
   list-style: none;
+  margin: 1em 0;
+}
+
+.textspalten2:has(> ul:only-child) ul {
   columns: 2 9em;
 }
 

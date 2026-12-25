@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8">
   <title>{{ page.title | default: "Erler Motor Club" }}</title>
+  {% assign meta_description = page.description | default: site.description %}
+  {% if meta_description == "" %}
+    {% assign meta_description = site.description %}
+  {% endif %}
+  <meta name="description" content="{{ meta_description | escape }}">
+  {% assign canonical_path = page.url | replace: ".html", "" %}
+  {% if canonical_path == "/index" or canonical_path == "" %}
+    {% assign canonical_path = "/" %}
+  {% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ canonical_path }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#d43121">
+  <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="msapplication-TileColor" content="#d43121">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
@@ -28,16 +43,16 @@
         <span aria-hidden="true">&#9776;</span> Navigation ein- oder ausblenden
       </label>
       <nav aria-label="Hauptnavigation">
-        <a href="verein">Verein</a>
-        <a href="termine">Termine</a>
-        <a href="ergebnisse">Ergebnisse</a>
-        <a href="technik">Technik</a>
-        <a href="mitglieder">Mitglieder</a>
-        <a href="galerie">Galerie</a>
-        <a href="gelaende">Gelände</a>
-        <a href="links">Links</a>
-        <a href="chronik">Chronik</a>
-        <a href="login">Intern</a>
+        <a href="{{ site.baseurl }}/verein">Verein</a>
+        <a href="{{ site.baseurl }}/termine">Termine</a>
+        <a href="{{ site.baseurl }}/ergebnisse">Ergebnisse</a>
+        <a href="{{ site.baseurl }}/technik">Technik</a>
+        <a href="{{ site.baseurl }}/mitglieder">Mitglieder</a>
+        <a href="{{ site.baseurl }}/galerie">Galerie</a>
+        <a href="{{ site.baseurl }}/gelaende">Gelände</a>
+        <a href="{{ site.baseurl }}/links">Links</a>
+        <a href="{{ site.baseurl }}/chronik">Chronik</a>
+        <a href="{{ site.baseurl }}/login">Intern</a>
       </nav>
     </div>
   </header>

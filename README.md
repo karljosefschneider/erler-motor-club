@@ -16,7 +16,8 @@ Die lokale Vorschau liegt dann unter http://127.0.0.1:4000/.
 
 ## Hinweise für die Pflege
 
-- Inhalte stehen in den HTML-Dateien im Hauptverzeichnis.
+- Die meisten Inhalte stehen in den HTML-Dateien im Hauptverzeichnis.
+- Rennberichte der Startseite liegen nach Jahren getrennt in `_includes/rennen/`.
 - Das gemeinsame Layout liegt in `_layouts/default.html`.
 - Google Analytics wird erst nach Einwilligung geladen (`js/consent.js`).
 - Die Measurement-ID ist `G-W3Q2BMKKBF`.
