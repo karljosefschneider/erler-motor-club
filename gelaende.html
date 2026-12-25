@@ -15,10 +15,23 @@ description:
 
 <h2>Die Anfahrt</h2>
 
-<iframe width=100% height="500" frameborder="0" scrolling="no"
-        marginheight="0" marginwidth="0"
-src="https://maps.google.com/maps?q=51.735693,6.883175&amp;num=1&amp;t=h&amp;ie=UTF8&amp;ll=51.736544,6.882505&amp;spn=0.009568,0.027423&amp;z=15&amp;output=embed">
-</iframe><br />
+<div id="map-consent" class="map-consent">
+  <p>
+    Die Anfahrtskarte wird von Google Maps geladen. Dabei können Daten an Google
+    übertragen werden. Weitere Informationen stehen in den
+    <a href="{{ site.baseurl }}/datenschutz">Datenschutzhinweisen</a>.
+  </p>
+  <button type="button" id="load-map">Karte laden</button>
+  <p>
+    <a href="https://www.google.com/maps?q=51.735693,6.883175" target="_blank" rel="noopener noreferrer">Ort in Google Maps öffnen</a>
+  </p>
+</div>
+<div id="map-embed" hidden>
+  <iframe title="Karte der Kartbahn des Erler Motor Clubs" width="100%" height="500"
+          data-src="https://maps.google.com/maps?q=51.735693,6.883175&amp;num=1&amp;t=h&amp;ie=UTF8&amp;ll=51.736544,6.882505&amp;spn=0.009568,0.027423&amp;z=15&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<br />
 
 <h2>Die Grillhütte</h2>
 

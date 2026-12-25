@@ -22,18 +22,8 @@
 	<meta name="msapplication-TileColor" content="#d43121">
 	<meta name="theme-color" content="#ffffff">
 	<!--                  Einbinden der Formatvorlagen                  -->
-	<link rel="stylesheet" href="css/main.css">
-
-  <!--                   Google Analytics einbinden                   -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-41488990-1">
-	</script>
-	<script>
-  	window.dataLayer = window.dataLayer || [];
-  	function gtag(){dataLayer.push(arguments);}
-  	gtag('js', new Date());
-
-  	gtag('config', 'UA-41488990-1');
-</script>
+	<link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
+	<script src="{{ site.baseurl }}/js/consent.js" defer></script>
 </head>
 
 <!--                         Body der HTML-Seite                      -->
@@ -94,10 +84,25 @@
 <!--==================================================================-->
 <footer>
 	<div class="wrapper">
-		<a href="impressum">Impressum</a>
+		<a href="{{ site.baseurl }}/impressum">Impressum</a>
+		<a href="{{ site.baseurl }}/datenschutz">Datenschutz</a>
+		<a href="#cookie-einstellungen" id="consent-settings">Cookie-Einstellungen</a>
 		<p>© 2026 Karl-Josef Schneider</p>
 	</div>
 </footer>
+
+<div id="consent-banner" class="consent-banner" hidden>
+	<div class="consent-banner-inner">
+		<p>
+			Statistik mit Google Analytics?
+			<a href="{{ site.baseurl }}/datenschutz">Datenschutz</a>
+		</p>
+		<div class="consent-banner-actions">
+			<button type="button" id="consent-decline">Ablehnen</button>
+			<button type="button" id="consent-accept">Einwilligen</button>
+		</div>
+	</div>
+</div>
 
 </body>
 </html>
