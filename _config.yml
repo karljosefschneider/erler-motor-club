@@ -1,0 +1,12 @@
+title: Erler Motor Club
+description: Kartsport mit Goggo-Karts und konventionellen Karts
+url: https://erler-motor-club.de
+baseurl: ""
+lang: de
+timezone: Europe/Berlin
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

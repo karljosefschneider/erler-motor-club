@@ -1,103 +1,93 @@
-<!--              default.html (Basis-layout der Webseite)            -->
-<!---------------------------------------------------------------------->
 <!DOCTYPE html>
-<html lang="de">                   <!-- Spache der Website definieren -->
-
-<!--                         Head der HTML-Seite                      -->
-<!--******************************************************************-->
+<html lang="de">
 <head>
-	<meta charset="utf-8">           <!-- Zeichencodierung festlegen -->
-  <title>Erler Motor Club</title>  <!-- Titel des Dokumentes festlegen -->
-
-  <!--            Anzeigebereich für mobile Geräte optimieren         -->
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, user-scalable=yes">
-				<!--maximum-scale=1"-->
-	<!--                  Icons, Favicon, Farbeinstellungen              -->
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-	<link rel="manifest" href="/site.webmanifest">
-	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#d43121">
-	<meta name="msapplication-TileColor" content="#d43121">
-	<meta name="theme-color" content="#ffffff">
-	<!--                  Einbinden der Formatvorlagen                  -->
-	<link rel="stylesheet" href="css/main.css">
-
-  <!--                   Google Analytics einbinden                   -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-41488990-1">
-	</script>
-	<script>
-  	window.dataLayer = window.dataLayer || [];
-  	function gtag(){dataLayer.push(arguments);}
-  	gtag('js', new Date());
-
-  	gtag('config', 'UA-41488990-1');
-</script>
+  <meta charset="utf-8">
+  <title>{{ page.title | default: "Erler Motor Club" }}</title>
+  {% assign meta_description = page.description | default: site.description %}
+  {% if meta_description == "" %}
+    {% assign meta_description = site.description %}
+  {% endif %}
+  <meta name="description" content="{{ meta_description | escape }}">
+  {% assign canonical_path = page.url | replace: ".html", "" %}
+  {% if canonical_path == "/index" or canonical_path == "" %}
+    {% assign canonical_path = "/" %}
+  {% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ canonical_path }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#d43121">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="msapplication-TileColor" content="#d43121">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
+  <script src="{{ site.baseurl }}/js/consent.js" defer></script>
 </head>
-
-<!--                         Body der HTML-Seite                      -->
-<!--******************************************************************-->
 <body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-<!--                              Header                              -->
-<!--==================================================================-->
-<header>
-<div class="wrapper">
-<!--                               Logo                               -->
-<!---------------------------------------------------------------------->
-<a href="{{ site.baseurl }}/" class="logo">  <!-- zurück auf Homepage -->
- <img class="logo-img" src="{{ site.baseurl }}/img/logo.jpg" alt="Logo"/>
-</a>
+  <header>
+    <div class="wrapper">
+      <a href="{{ site.baseurl }}/" class="logo">
+        <img class="logo-img" src="{{ site.baseurl }}/img/logo.jpg" alt="Erler Motor Club" width="1492" height="140">
+      </a>
 
-<!--                            Navigation                            -->
-<!---------------------------------------------------------------------->
-<input type="checkbox" id="responsive-nav">
-<label for="responsive-nav" class="responsive-nav-label">
-	<span>&#9776;</span> Navigation ein- oder ausblenden
-</label>
-<nav>
-  <a href="verein">Verein</a>
-	<a href="termine">Termine</a>
-  <a href="ergebnisse">Ergebnisse</a>
-  <a href="technik">Technik</a>
-	<a href="mitglieder">Mitglieder</a>
-  <a href="galerie">Galerie</a>
-  <a href="gelaende">Gelände</a>
-	<a href="links">Links</a>
-  <a href="chronik">Chronik</a>
-	<a href="login">Intern</a>
-</nav>
-</div>
-</header>
+      <input type="checkbox" id="responsive-nav">
+      <label for="responsive-nav" class="responsive-nav-label">
+        <span aria-hidden="true">&#9776;</span> Navigation ein- oder ausblenden
+      </label>
+      <nav aria-label="Hauptnavigation">
+        <a href="{{ site.baseurl }}/verein">Verein</a>
+        <a href="{{ site.baseurl }}/termine">Termine</a>
+        <a href="{{ site.baseurl }}/ergebnisse">Ergebnisse</a>
+        <a href="{{ site.baseurl }}/technik">Technik</a>
+        <a href="{{ site.baseurl }}/mitglieder">Mitglieder</a>
+        <a href="{{ site.baseurl }}/galerie">Galerie</a>
+        <a href="{{ site.baseurl }}/gelaende">Gelände</a>
+        <a href="{{ site.baseurl }}/links">Links</a>
+        <a href="{{ site.baseurl }}/chronik">Chronik</a>
+        <a href="{{ site.baseurl }}/login">Intern</a>
+      </nav>
+    </div>
+  </header>
 
-<!--                           Hauptinhalt                            -->
-<!--==================================================================-->
-<!--                            Seitenkopf                            -->
-<!---------------------------------------------------------------------->
-<div class="seitenkopf">       <!-- Box für den Seitenkopf -->
-  <h1>
-  {{page.title}}               <!-- Seitentitel in der Box -->
-  </h1>
-  <p>
-  {{page.description}}         <!-- Beschreibung der Seite (optional) -->
-  </p>
-</div>
+  <div class="seitenkopf">
+    <h1>{{ page.title }}</h1>
+    {% if page.description and page.description != "" %}
+    <p>{{ page.description }}</p>
+    {% endif %}
+  </div>
 
-<!--                            Seitenkopf                            -->
-<!---------------------------------------------------------------------->
-<main class="main">
-  {{ content }}                <!-- Seiteninhalt -->
-</main>
+  <main class="main" id="inhalt">
+    {{ content }}
+  </main>
 
-<!--                              Footer                              -->
-<!--==================================================================-->
-<footer>
-	<div class="wrapper">
-		<a href="impressum">Impressum</a>
-		<p>© 2026 Karl-Josef Schneider</p>
-	</div>
-</footer>
+  <footer>
+    <div class="wrapper">
+      <a href="{{ site.baseurl }}/impressum">Impressum</a>
+      <a href="{{ site.baseurl }}/datenschutz">Datenschutz</a>
+      <a href="#cookie-einstellungen" id="consent-settings">Cookie-Einstellungen</a>
+      <p>© 2026 Karl-Josef Schneider</p>
+    </div>
+  </footer>
 
+  <div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookie-Einstellungen">
+    <div class="consent-banner-inner">
+      <p>
+        Statistik mit Google Analytics?
+        <a href="{{ site.baseurl }}/datenschutz">Datenschutz</a>
+      </p>
+      <div class="consent-banner-actions">
+        <button type="button" id="consent-decline">Ablehnen</button>
+        <button type="button" id="consent-accept">Einwilligen</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Interne Nachrichten des Erler Motor Clubs
+noindex: true
 description: Bitte geben Sie das Passwort ein.
 ---
 <!--             Login-Bereich für interne Vereinsnachrichten                -->
@@ -8,12 +9,13 @@ description: Bitte geben Sie das Passwort ein.
 
 <!-- Eingabebox für das Passwort -->
 <form name="passwort" class="password-box">
-  <input type="password" name="pswd" id="login-password">
+  <label for="login-password">Passwort</label>
+  <input type="password" name="pswd" id="login-password" autocomplete="current-password">
   <label class="show-password-label" for="show-password">
     <input type="checkbox" onclick="myFunction()" id="show-password">
     Passwort anzeigen
   </label>
-  <button type=button onClick="passw()">Anmelden
+  <button type="button" onClick="passw()">Anmelden</button>
 </form>
 
 <script type="text/javascript">

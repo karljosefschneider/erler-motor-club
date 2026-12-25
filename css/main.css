@@ -1,221 +1,174 @@
 /*! modern-normalize | MIT License | https://github.com/sindresorhus/modern-normalize */
 
-/* Document
-   ========================================================================== */
-
-/**
- * Use a better box model (opinionated).
- */
-
 html {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 *,
 *::before,
 *::after {
-	box-sizing: inherit;
+  box-sizing: inherit;
 }
-
-/**
- * 1. Correct the line height in all browsers.
- * 2. Prevent adjustments of font size after orientation changes in iOS.
- */
 
 html {
-	line-height: 1.15; /* 1 */
-	-webkit-text-size-adjust: 100%; /* 2 */
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
 }
-
-/* Sections
-   ========================================================================== */
-
-/**
- * Remove the margin in all browsers.
- */
 
 body {
-	margin: 0;
+  margin: 0;
 }
 
-/**
- * Improve consistency of default fonts in all browsers.
-  (https://github.com/sindresorhus/modern-normalize/issues/3)
- */
-
-body, input, button, select {
-	font-family:
-		-apple-system,
-		BlinkMacSystemFont,
-		'Segoe UI',
-		Roboto,
-		Helvetica,
-		Arial,
-		sans-serif,
-		'Apple Color Emoji',
-		'Segoe UI Emoji',
-		'Segoe UI Symbol';
+body,
+input,
+button,
+select {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
 }
-
-/* Grouping content
-   ========================================================================== */
-
-/**
- * Add the correct height in Firefox.
- */
 
 hr {
-	height: 0;
+  height: 0;
 }
-
-/* Text-level semantics
-   ========================================================================== */
-
-/**
- * Add the correct text decoration in Chrome, Edge, and Safari.
- */
 
 abbr[title] {
-	text-decoration: underline dotted;
+  text-decoration: underline dotted;
 }
-
-/**
- * Add the correct font weight in Chrome, Edge, and Safari.
- */
 
 b,
 strong {
-	font-weight: bolder;
+  font-weight: bolder;
 }
-
-/**
- * Add the correct font size in all browsers.
- */
 
 small {
-	font-size: 80%;
+  font-size: 80%;
 }
-
-/* Forms
-   ========================================================================== */
-
-/**
- * 1. Change the font styles in all browsers.
- * 2. Remove the margin in Firefox and Safari.
- */
 
 button,
 input,
 optgroup,
 select,
 textarea {
-	font-family: inherit; /* 1 */
-	font-size: 100%; /* 1 */
-	line-height: 1.15; /* 1 */
-	margin: 0; /* 2 */
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
 }
-
-/**
- * Remove the inheritance of text transform in Edge and Firefox.
- * 1. Remove the inheritance of text transform in Firefox.
- */
 
 button,
-select { /* 1 */
-	text-transform: none;
+select {
+  text-transform: none;
 }
-
-/**
- * Correct the inability to style clickable types in iOS and Safari.
- */
 
 button,
-[type='button'],
-[type='reset'],
-[type='submit'] {
-	-webkit-appearance: button;
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
 }
-
-/**
- * Remove the inner border and padding in Firefox.
- */
 
 button::-moz-focus-inner,
-[type='button']::-moz-focus-inner,
-[type='reset']::-moz-focus-inner,
-[type='submit']::-moz-focus-inner {
-	border-style: none;
-	padding: 0;
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
 }
 
-/**
- * Restore the focus styles unset by the previous rule.
- */
-
 button:-moz-focusring,
-[type='button']:-moz-focusring,
-[type='reset']:-moz-focusring,
-[type='submit']:-moz-focusring {
-	outline: 1px dotted ButtonText;
+[type="button"]:-moz-focusring,
+[type="reset"]:-moz-focusring,
+[type="submit"]:-moz-focusring {
+  outline: 1px dotted ButtonText;
 }
 
 /*                Formatierungsvorlagen für die Webseite                      */
 /******************************************************************************/
-/*                                Body                                        */
-/*----------------------------------------------------------------------------*/
-html, body {
+
+:root {
+  --bg: lightgrey;
+  --header: yellowgreen;
+  --nav: darkblue;
+  --nav-text: gold;
+  --accent: blue;
+  --white: #fff;
+  --text: #000;
+  --table: #fc0;
+  --hinweis: #b00000;
+  --meldung: #f00;
+  --meldung-ok: #008000;
+  --max-width: 84rem;
+}
+
+html,
+body {
   width: 100%;
 }
-body {
-  min-height: auto;                    /* Mindesthöhe Browswerfenster */
-  background-color: lightgrey;         /* Hintergrundfarbe */
-  font-family: "Calibri", Arial, Helvetica, sans-serif;
-  margin: 0;
-  padding: 0;
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 30;
+  padding: 0.5rem 0.75rem;
+  background: var(--white);
+  color: #00008b;
+  font-weight: bold;
 }
 
-/*                     zentrierte Ausrichtung der Elemente                    */
-/*----------------------------------------------------------------------------*/
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.responsive-nav-label:focus-visible {
+  outline: 3px solid #00008b;
+  outline-offset: 2px;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: Calibri, Arial, Helvetica, sans-serif;
+  padding: 0 0 5.5rem;
+}
 
 .wrapper {
-  margin: 0 auto;
-  max-width: 84rem;
+  margin-inline: auto;
+  max-width: var(--max-width);
 }
 
-/*         Header  (feststehender Kopf mit Logo und Navigationsmenü)          */
-/*============================================================================*/
-
-/*                            Header formatieren                              */
-/*----------------------------------------------------------------------------*/
 header {
-  margin-bottom: 1rem;               /* Abstand nach unten */
-  padding: 1rem;                     /* Innenränder des Header-Blocks */
-  background: yellowgreen;           /* Hintergrundfarbe */
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--header);
 }
 
-/*                              Logo formatieren                              */
-/*----------------------------------------------------------------------------*/
 .logo-img {
-  height: auto;                      /* Höhe des Logos an Bildschirm angepasst*/
-  margin-bottom: 1rem;               /* Abstand unten */
-  border-radius: 1rem;               /* abgerundete Ecken */
-  display: block;                    /* Ausrichtung in der Box */
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  display: block;
 }
 
-/*   Navigation nach Bildschirmbreite horizontal oder vertikal formatieren    */
-/*############################################################################*/
-/*               Horizontale Ausrichtung für breite Bildschirme               */
-/*https://wiki.selfhtml.org/wiki/CSS/Tutorials/Dropdown-Men%C3%BCs_mit_CSS_gestalten*/
-/*----------------------------------------------------------------------------*/
-
-.responsive-nav-label {                /* Navigationsbalken */
+.responsive-nav-label {
   position: relative;
   display: flex;
-  border-radius: 1rem;                 /* Bildränder abrunden */
-  padding: .75rem 1rem;                /* Innenabstände */
-  background-color: blue;              /* Hitergrundfarbe */
-  cursor: pointer;                     /* Cursor Handsymbol */
-  color: white;                        /* Textfarbe */
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--accent);
+  cursor: pointer;
+  color: var(--white);
 }
 
 .responsive-nav-label span {
@@ -229,267 +182,344 @@ nav {
 }
 
 input#responsive-nav {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-input#responsive-nav[type=checkbox]:checked ~ nav {
+input#responsive-nav:focus-visible + .responsive-nav-label {
+  outline: 3px solid gold;
+  outline-offset: 2px;
+}
+
+input#responsive-nav[type="checkbox"]:checked ~ nav {
   display: flex;
 }
 
-nav a {                                /* Formatierung der Navi-Buttons */
-  margin-bottom: .5rem;
-  padding: .4rem 1rem;                 /* Innenabstände oben/unten & seitlich*/
+nav a {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 1rem;
   display: block;
-  text-decoration: none;               /* keine Aufzählungszeichen */
-  text-align: center;                  /* Schriftausrichtung zentriert */
-  font-size: 1.125em;                  /* Schriftgröße der Links */
-  font-weight: bold;                   /* Schriftart "fett" */
-  border: 1px solid darkblue;          /* Rahmen der Boxen */
-  border-radius: 10px;                 /* Radien der Rahmen */
-  box-shadow: 0 5px 10px white inset;  /* Schatten der Boxen */
-  color: gold;                         /* Textfarbe */
-  background-color: darkblue;          /* Hintergrundfarbe */
-  letter-spacing: .1em;
-  transition-property: background-color, color;
-  transition-duration: .125s;
-  transition-timing-function: ease-in;
+  text-decoration: none;
+  text-align: center;
+  font-size: 1.125em;
+  font-weight: bold;
+  border: 1px solid var(--nav);
+  border-radius: 10px;
+  box-shadow: 0 5px 10px var(--white) inset;
+  color: var(--nav-text);
+  background-color: var(--nav);
+  letter-spacing: 0.1em;
+  transition: background-color 0.125s ease-in, color 0.125s ease-in;
 }
 
 nav a:focus,
-nav a:hover {                          /* Farbwechsel beim Überfahren */
-  color: darkblue;                     /* Textfarbe */
-  background-color: gold;              /* Hintergrundfarbe */
+nav a:hover {
+  color: var(--nav);
+  background-color: var(--nav-text);
 }
 
+@media screen and (min-width: 800px) {
+  input#responsive-nav,
+  .responsive-nav-label {
+    display: none;
+  }
 
-/*                Vertikale Ausrichtung für schmale Bildschirme               */
-/*        siehe:  ttp://www.olivergast.de/blog/2015/05/22/css                 */
-/*----------------------------------------------------------------------------*/
-@media screen and (min-width: 800px) {   /* Angabe der Bildschirmbreite für die
-                                             responsive Darstellung des Menüs */
+  nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
 
-   input#responsive-nav,                /* Navigations-Icon ausblenden */
-   .responsive-nav-label {
-     display: none;
-   }
-   nav {
-   	 display: flex;
-   	 flex-direction: row;
-     justify-content: space-between;
-   }
-   nav a {
-     margin-bottom: 0;
-   	 padding: .4em .8em;
-     font-size: .8em;                   /* Schriftgröße der Links */
-   }
+  nav a {
+    margin-bottom: 0;
+    padding: 0.4em 0.8em;
+    font-size: 0.8em;
+  }
 }
 
-/*                         Hauptinhalt der Webseite                           */
-/*============================================================================*/
-/*         Box für den Kopfbereich der einzelnen Seiten formatieren           */
-/*----------------------------------------------------------------------------*/
 .seitenkopf {
-  width: 80%;                              /* Breite der Box festlegen */
-  height: auto;                            /* Höhe der Box variabel */
-  border: 2px solid #000000;               /* Rahmen  der Textbox festlegen*/
-  box-shadow: 0 8px 10px rgba(0,0,0,.5);   /* Schlagschatten Rahmen festlegen*/
-  border-radius: 20px 0 20px 0;            /* abgerundete Ecken Rahmen*/
-  background-color: white;
-  text-align: center;                      /* Textausrichtung in der Box */
-  padding-top: 1rem;                       /* Abstand oben in der Box */
-  margin-bottom: 1.5rem;                   /* Abstand der Box nach unten */
-  margin-left: auto;
-  margin-right: auto;
+  width: 80%;
+  height: auto;
+  border: 2px solid var(--text);
+  box-shadow: 0 8px 10px rgb(0 0 0 / 0.5);
+  border-radius: 20px 0 20px 0;
+  background-color: var(--white);
+  text-align: center;
+  padding-top: 1rem;
+  margin: 0 auto 1.5rem;
 }
 
-/*                Textbereich für die einzelnen Seiten formatieren            */
-/*----------------------------------------------------------------------------*/
 main {
-  display: block;
-  background-color: white;             /* Hintergrundfarbe */
-  width: auto;                         /* Breite des Elementes */
-  margin: auto;                        /* Randabstände */
-  margin-bottom: 3rem;                 /* Abstand von der Fußzeile */
-  padding: 1rem;                       /* Innenabstand links */
+  background-color: var(--white);
+  width: auto;
+  margin: auto;
+  margin-bottom: 3rem;
+  padding: 1rem;
 }
 
-/*        Footer  (feststehende Fußzeile mit Impressum und Copyright          */
-/*============================================================================*/
-
-/*                            Footer formatieren                              */
-/*----------------------------------------------------------------------------*/
 footer {
-  position: fixed;                     /* Position fixiert */
-  padding: 5px;                        /* Innenränder des Footer-Blocks */
-  bottom:0;                            /* Abstand vom Boden */
-  left: 0;                             /* Abstand links vom Seitenrand*/
-  right: 0;                            /* Abstand rechts vom Seitenrand*/
-  background-color: yellowgreen;       /* Hintergrundfarbe */
-  font-size: .875rem;                   /* Schriftgröße */
+  position: fixed;
+  padding: 5px;
+  inset: auto 0 0;
+  background-color: var(--header);
+  font-size: 0.875rem;
   text-transform: uppercase;
-  letter-spacing: .05rem;
+  letter-spacing: 0.05rem;
+}
+
+footer .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
 }
 
 footer p {
-  float:right;
+  margin: 0 0 0 auto;
+}
+
+.consent-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 3.25rem;
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  background: rgb(255 255 255 / 0.96);
+  border: 1px solid #c5c5c5;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.consent-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.consent-banner p {
   margin: 0;
 }
 
-/*                Formatierung von Texten, Bildern Tabellen usw.              */
-/*============================================================================*/
-/*                      Formatierung von Überschriften                        */
-/*----------------------------------------------------------------------------*/
-h1 {                                   /* Überschrift h1 */
-  color: blue;                         /* Schriftfarbe */
-  margin: 0em 0;                       /* Schriftrand */
-  font-size: 1.5rem;
- }
+.consent-banner-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
 
-h2 {                                   /* Überschrift h2 */
-  background: yellowgreen;             /* Hintergrundfarbe */
-  color: blue;                         /* Schriftfarbe */
+.consent-banner button,
+.map-consent button {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.consent-banner button {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #888;
+  border-radius: 0.25rem;
+  box-shadow: none;
+  background: #f4f4f4;
+  color: #222;
+  font-size: 0.8rem;
+}
+
+.consent-banner button:hover,
+.consent-banner button:focus {
+  background: #e8e8e8;
+}
+
+@media (max-width: 599px) {
+  .consent-banner {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-width: none;
+  }
+
+  .consent-banner-inner {
+    flex-wrap: wrap;
+  }
+}
+
+.map-consent {
+  border: 2px solid var(--text);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #f7f7f7;
+}
+
+#map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 0;
+}
+
+.hinweis {
+  color: var(--hinweis);
+  font-weight: bold;
+}
+
+.justify {
+  text-align: justify;
+}
+
+.center {
   text-align: center;
-   }
-
-h3 {                                   /* Überschrift h3 */
-  color: blue;                         /* Schriftfarbe */
-  font-weight: bold;                   /* Schriftstärke */
-  margin-top: 1px;                     /* Schriftrand oben */
-  margin-bottom: 1px;                  /* Schriftrand unten */
 }
 
-h4 {                                   /* Überschrift h4 */
-  color: black;                        /* Schriftfarbe */
-  font-weight: bold;                   /* Schriftstärke */
-  margin-top: 1px;                     /* Schriftrand oben */
-  margin-bottom: 1px;                  /* Schriftrand unten */
-  margin-left: 10%;                    /* Schriftrand links */
-  margin-right: 10%;                   /* Schriftrand rechts */
+.meldung {
+  text-align: center;
+  color: var(--meldung);
+  font-weight: bold;
 }
 
-/*                        Konfiguration von Einzelbildern                     */
-/*----------------------------------------------------------------------------*/
+.meldung.positiv {
+  color: var(--meldung-ok);
+}
+
+h1 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h2 {
+  background: var(--header);
+  color: var(--accent);
+  text-align: center;
+}
+
+h3 {
+  color: var(--accent);
+  font-weight: bold;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  text-align: center;
+}
+
 img {
-  width: 100%;                       /* Bildbreite */
-  border-radius: 10px;               /* Bildränder abrunden */
-  height: auto;                      /* verhindert, dass große Bilder über ihr
-                                        Container-Element hinauswachsen. */
+  width: 100%;
+  border-radius: 10px;
+  height: auto;
 }
 
-/*    Konfiguration von Bildern und Bildunterschriften in mehreren Spalten    */
-/*----------------------------------------------------------------------------*/
 figure,
 figcaption {
-	margin: 0;
-	padding: 0;
+  margin: 0;
+  padding: 0;
 }
-figure.bild50 {                      /* ordnet 1 Bild zentriert an */
+
+figure.bild50 {
   position: relative;
-	display: inline-block;
-  width: 50%;                        /* Bildbreite 50 % */
-  margin-left: 25%;                  /* Rand links 25 % */
+  display: inline-block;
+  width: 50%;
+  margin-left: 25%;
 }
-figure.einzel1 {                     /* ordnet 1 Bild zentriert an */
-	position: relative;
-	display: inline-block;
-	width: 98.1%;                      /* Bildbreite 98,1 % */
-  margin-left: 1%;                   /* Rand links 1 % */
+
+figure.einzel1 {
+  position: relative;
+  display: inline-block;
+  width: 98.1%;
+  margin-left: 1%;
 }
-figure.einzel2 {                     /* ordnet 2 Bilder nebeneinander an */
-	position: relative;                /* Originalgröße 1630 x 1400 einstellen */
-	display: inline-block;
-  width: 47%;                        /* Bildbreite 47 % */
-  margin-left: 2%;                   /* Rand links 2 % */
-  background-color: transparent;     /* Hintergrundfarbe */
-}
-figure.einzel4 {                     /* ordnet 4 Bilder nebeneinander an */
-	position: relative;
-	display: inline-block;
-	width: 23.5%;                      /* Bildbreite 23,5 % */
-  margin-left: 0.7%;                 /* Rand links 1 % */
+
+figure.einzel2 {
+  position: relative;
+  display: inline-block;
+  width: 47%;
+  margin-left: 2%;
+  background-color: transparent;
 }
 
 figure img {
-	width: 100%;
-	display: block;
+  width: 100%;
+  display: block;
 }
 
-figcaption {                         /* Bildunterschrift */
-	position: absolute;
-	bottom: 0;                         /* Abstand vom Boden */
-	width: 100%;
-	text-align: center;                /* Textausrichtung */
-	line-height: 1;                    /* Zeilenhöhe der Textzeile in den Bildern */
-  padding-top: .25rem;
-  padding-bottom: .25rem;
-  background-color: rgba(255,255,255,.4); /* halbtransparente Hintergrundfarbe */
-  text-shadow: 0 0 5px rgba(255,255,255,.75);
-  font-size: .75rem;
+figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  padding-block: 0.25rem;
+  background-color: rgb(255 255 255 / 0.4);
+  text-shadow: 0 0 5px rgb(255 255 255 / 0.75);
+  font-size: 0.75rem;
 }
 
-figcaption.gesamt {                  /* Gesamtbildunterschrift */
-	position: relative;                /* Position */
-	color: black;                      /* Textfarbe */
+.gruppenunterschrift {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1;
+  padding-block: 0.25rem;
+  background-color: rgb(255 255 255 / 0.4);
+  text-shadow: 0 0 5px rgb(255 255 255 / 0.75);
+  font-size: 0.75rem;
+  color: var(--text);
   font-style: italic;
 }
 
-
-/*    Mitglieder Galerie    */
-/*----------------------------------------------------------------------------*/
-
 .galerie {
   display: grid;
-  grid-gap: 1rem;
-  grid-template-columns: repeat(4, 1fr) ;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .mitglied {
   position: relative;
 }
 
-
-/*                                 Liste                                      */
-/*----------------------------------------------------------------------------*/
-.liste ul {                          /* Formatierung der Liste */
-  list-style: none;                  /* keine Aufzählungssymbole */
-  columns: 1 12em;                   /* Anzahl Spalten und Spaltenbreite */
-  -webkit-colums: 1 12em;            /* dito für Browser */
-}
-.liste li {                          /* Formatierung der Zeilen in der Liste */
-  background-size: auto;             /* Größe der Zeilen */
-  margin-bottom: 0em;                /* Abstand zwischen den Zeilen */
-  text-align: left;                  /* Text linksbündig */
+.liste ul {
+  list-style: none;
+  columns: 1 12em;
 }
 
-/*      Text in 2 Spalten als Liste anordnen (siehe z.B. index.html)          */
-/*----------------------------------------------------------------------------*/
+.liste li {
+  margin-bottom: 0;
+  text-align: left;
+}
+
 .textspalten2 {
-  width: auto;                       /* Breite der Spalten */
-	height: auto;                      /* Höhe der Spalten */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem 1.5rem;
 }
-  ul {                               /* Formatierung der Liste */
-	  list-style: none;                /* keine Aufzählungssymbole */
-    columns: 2 9em;                  /* Anzahl Spalten und Spaltenbreite */
-	  -webkit-colums: 2 9em;           /* dito für Browser */
-  }
-  li {                               /* Formatierung der Zeilen in der Liste */
-    background-size: auto;           /* Größe der Zeilen */
-    background-color: transparent;   /* Hintergrundfarbe */
-	  margin-bottom: 0em;              /* Abstand zwischen den Zeilen */
-    text-align: center;              /* Text zentriert */
-  }
 
+.textspalten2 ul {
+  list-style: none;
+  margin: 1em 0;
+}
 
-/*                    Tabellenformatierung für 3 Spalten                      */
-/*----------------------------------------------------------------------------*/
+.textspalten2:has(> ul:only-child) ul {
+  columns: 2 9em;
+}
+
+.textspalten2 li {
+  margin-bottom: 0;
+  text-align: center;
+}
+
 table.tabelle3 {
-  width: 100%;                     /* Tabellenbreite */
-  background-color: #ffffff;       /* Hintergrundfarbe */
+  width: 100%;
+  background-color: var(--white);
   border-collapse: collapse;
-  border-width: 2px;               /* Rahmenbreite */
-  border-color: #ffcc00;           /* Rahmenfarbe */
-  border-style: solid;             /* Rahmenlinie */
-  color: #000000;
+  border: 2px solid var(--table);
+  color: var(--text);
   hyphens: auto;
 }
 
@@ -497,146 +527,160 @@ table.tabelle3 th {
   text-align: left;
 }
 
-table.tabelle3 td, table.tabelle3 th {
-  border-width: 2px;
-  border-color: #ffcc00;
-  border-style: solid;
-  padding: 5px;                    /* Innenabstand des Textes */
+table.tabelle3 td,
+table.tabelle3 th {
+  border: 2px solid var(--table);
+  padding: 5px;
 }
 
 table.tabelle3 thead {
-  background-color: #ffcc00;
+  background-color: var(--table);
 }
 
-/*                     Formatierung des Login-Fensters                        */
-/*----------------------------------------------------------------------------*/
-/* Box für die Eingabe der Daten */
 .password-box {
-  background-color: blue;                  /* Hintergrundfarbe */
-  box-shadow: 0 8px 10px rgba(0,0,0,.5);   /* Schlagschatten Rahmen festlegen*/
-  color: white;                            /* Textfarbe */
+  background-color: var(--accent);
+  box-shadow: 0 8px 10px rgb(0 0 0 / 0.5);
+  color: var(--white);
   margin: -1rem;
   padding: 1rem;
   min-width: 20rem;
   text-align: center;
 }
 
-/* Größe und Position des Texteingabe-Fensters */
 #login-password {
   display: inline-block;
-  padding: .2em .5em;
-  margin-top: 2rem;                  /* Abstand oben */
-  margin-bottom: 0;                  /* Abstand unten */
-  height: 2em;                       /* Höhe */
-  background-color: #fffbf0;         /* Hintergrundfarbe */
-  border: 1px solid #e7c157;         /* Rahmen */
+  padding: 0.2em 0.5em;
+  margin-top: 2rem;
+  margin-bottom: 0;
+  height: 2em;
+  background-color: #fffbf0;
+  border: 1px solid #e7c157;
 }
 
-/* Größe und Position des Anmelde-Button */
 button {
-  margin-bottom: 2rem;                     /* Abstand unten */
-  padding: .5em 3em;                       /* Innenabstand */
-  border: none;                            /* Randstyling entfernen */
-  border-radius: 1rem;                     /* Ränder abrunden */
-  box-shadow: 0 8px 10px rgba(0,0,0,.5);   /* Schlagschatten Rahmen festlegen*/
+  margin-bottom: 2rem;
+  padding: 0.5em 3em;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 8px 10px rgb(0 0 0 / 0.5);
 }
-
 
 .show-password-label {
-  display: inline-block;
-  font-size: .75rem;
-  cursor: pointer;
   display: block;
-  padding-top: .25rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding-top: 0.25rem;
   padding-bottom: 1rem;
 }
 
 .show-password-label input {
-  display: none;
+  margin-right: 0.35rem;
 }
 
+.password-box label[for="login-password"] {
+  display: block;
+  margin-top: 1rem;
+}
 
-/*          Anpassung der Inhalte an verschiedene Bildschirmgrößen            */
-/*----------------------------------------------------------------------------*/
-@media (min-width: 600px) {          /* für Bildschirme breiter 600 Pixel */
+@media (prefers-reduced-motion: reduce) {
+  nav a {
+    transition: none;
+  }
+}
+
+@media (min-width: 600px) {
   body {
-    font-size: 1rem;                 /* Schriftgröße anpassen */
-  }
-  .seitenkopf {
-    max-width: 35rem;                /* Breite */
-  }
-  main {
-    max-width: 45rem;                /* Breite */
-  }
-  h1 {
-    font-size: 1.6rem;               /* h1 Schriftgröße */
-  }
-  h2 {
-    font-size: 1.6rem;               /* h2 Schriftgröße */
-  }
-  h3 {
-    font-size: 1.2rem;               /* h3 Schriftgröße */
-  }
-  figcaption {                       /* Bildunterschrift */
     font-size: 1rem;
-    padding-top: .5rem;
-    padding-bottom: .5rem;
+  }
+
+  .seitenkopf {
+    max-width: 35rem;
+  }
+
+  main {
+    max-width: 45rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  figcaption,
+  .gruppenunterschrift {
+    font-size: 1rem;
+    padding-block: 0.5rem;
   }
 }
-@media (min-width: 1024px) {         /* für Bildschirme größer 1024 Pixel */
+
+@media (min-width: 1024px) {
   body {
     padding-top: 14rem;
-    font-size: 1.25rem;              /* Schriftgröße anpassen */
-    background-color: lightgrey;     /* Hintergrundfarbe */
+    font-size: 1.25rem;
+    background-color: var(--bg);
   }
+
   header {
-    position:fixed;                  /* Position fixiert */
-    /* keine Höhenangabe, diese ergibt sich automatisch aus dem Inhalt*/
-    top: 0;                          /* Positionierung vom oberen Seitenrand */
-    right: 0;                        /* Positionierung vom rechten Seitenrand */
-    left: 0;                         /* Positionierung vom linken Seitenrand */
-    z-index: 10;                     /* ein z-index > 1 sorgt dafür, dass der
-                                          Bereich beim Scrollen nicht vom nach-
-                                          folgenden Inhalt überdeckt wird */
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
   }
+
   .seitenkopf {
     max-width: 45rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-inline: 3rem;
   }
+
   main {
     max-width: 54rem;
   }
+
   h1 {
-    font-size: 2rem;                 /* h1 Schriftgröße */
+    font-size: 2rem;
   }
+
   h2 {
-    font-size: 2rem;                 /* h2 Schriftgröße */
+    font-size: 2rem;
   }
+
   h3 {
-    font-size: 1.5rem;               /* h3 Schriftgröße */
+    font-size: 1.5rem;
   }
 }
-@media (min-width: 1440px) {         /* für Bildschirme größer 1440 Pixel */
+
+@media (min-width: 1440px) {
   body {
-    font-size: 1.5rem;               /* Schriftgröße anpassen */
+    font-size: 1.5rem;
   }
+
   .seitenkopf {
-    max-width: 55rem;                /* Breite */
-    padding-left: 3rem;
-    padding-right: 3rem;
+    max-width: 55rem;
+    padding-inline: 3rem;
   }
+
   main {
-    max-width: 64rem;                /* Breite */
+    max-width: 64rem;
     padding: 3rem;
   }
+
   h1 {
-    font-size: 2.5rem;               /* h1 Schriftgröße */
+    font-size: 2.5rem;
   }
+
   h2 {
-    font-size: 2.5rem;               /* h2 Schriftgröße */
+    font-size: 2.5rem;
   }
+
   h3 {
-    font-size: 2rem;                 /* h3 Schriftgröße */
+    font-size: 2rem;
   }
 }
