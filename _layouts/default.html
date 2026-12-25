@@ -1,13 +1,13 @@
 <!--              default.html (Basis-layout der Webseite)            -->
 <!---------------------------------------------------------------------->
 <!DOCTYPE html>
-<html lang="de">                   <!-- Spache der Website definieren -->
+<html lang="de">                   <!-- Sprache der Website definieren -->
 
 <!--                         Head der HTML-Seite                      -->
 <!--******************************************************************-->
 <head>
 	<meta charset="utf-8">           <!-- Zeichencodierung festlegen -->
-  <title>Erler Motor Club</title>  <!-- Titel des Dokumentes festlegen -->
+  <title>{{ page.title | default: "Erler Motor Club" }}</title>
 
   <!--            Anzeigebereich für mobile Geräte optimieren         -->
   <meta name="viewport"

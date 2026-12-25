@@ -167,7 +167,7 @@ html, body {
   width: 100%;
 }
 body {
-  min-height: auto;                    /* Mindesthöhe Browswerfenster */
+  min-height: auto;                    /* Mindesthöhe Browserfenster */
   background-color: lightgrey;         /* Hintergrundfarbe */
   font-family: "Calibri", Arial, Helvetica, sans-serif;
   margin: 0;
@@ -213,7 +213,7 @@ header {
   display: flex;
   border-radius: 1rem;                 /* Bildränder abrunden */
   padding: .75rem 1rem;                /* Innenabstände */
-  background-color: blue;              /* Hitergrundfarbe */
+  background-color: blue;              /* Hintergrundfarbe */
   cursor: pointer;                     /* Cursor Handsymbol */
   color: white;                        /* Textfarbe */
 }
@@ -426,6 +426,11 @@ footer a {
   background: #f7f7f7;
 }
 
+.hinweis {
+  color: #b00000;
+  font-weight: bold;
+}
+
 /*                Formatierung von Texten, Bildern Tabellen usw.              */
 /*============================================================================*/
 /*                      Formatierung von Überschriften                        */
@@ -493,13 +498,6 @@ figure.einzel2 {                     /* ordnet 2 Bilder nebeneinander an */
   margin-left: 2%;                   /* Rand links 2 % */
   background-color: transparent;     /* Hintergrundfarbe */
 }
-figure.einzel4 {                     /* ordnet 4 Bilder nebeneinander an */
-	position: relative;
-	display: inline-block;
-	width: 23.5%;                      /* Bildbreite 23,5 % */
-  margin-left: 0.7%;                 /* Rand links 1 % */
-}
-
 figure img {
 	width: 100%;
 	display: block;
@@ -544,7 +542,7 @@ figcaption.gesamt {                  /* Gesamtbildunterschrift */
 .liste ul {                          /* Formatierung der Liste */
   list-style: none;                  /* keine Aufzählungssymbole */
   columns: 1 12em;                   /* Anzahl Spalten und Spaltenbreite */
-  -webkit-colums: 1 12em;            /* dito für Browser */
+  -webkit-columns: 1 12em;           /* dito für Browser */
 }
 .liste li {                          /* Formatierung der Zeilen in der Liste */
   background-size: auto;             /* Größe der Zeilen */
@@ -561,7 +559,7 @@ figcaption.gesamt {                  /* Gesamtbildunterschrift */
   ul {                               /* Formatierung der Liste */
 	  list-style: none;                /* keine Aufzählungssymbole */
     columns: 2 9em;                  /* Anzahl Spalten und Spaltenbreite */
-	  -webkit-colums: 2 9em;           /* dito für Browser */
+	  -webkit-columns: 2 9em;          /* dito für Browser */
   }
   li {                               /* Formatierung der Zeilen in der Liste */
     background-size: auto;           /* Größe der Zeilen */
