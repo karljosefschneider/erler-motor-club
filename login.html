@@ -8,7 +8,8 @@ description: Bitte geben Sie das Passwort ein.
 
 <!-- Eingabebox für das Passwort -->
 <form name="passwort" class="password-box">
-  <input type="password" name="pswd" id="login-password">
+  <label for="login-password">Passwort</label>
+  <input type="password" name="pswd" id="login-password" autocomplete="current-password">
   <label class="show-password-label" for="show-password">
     <input type="checkbox" onclick="myFunction()" id="show-password">
     Passwort anzeigen

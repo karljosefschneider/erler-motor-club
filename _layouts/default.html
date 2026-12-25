@@ -29,6 +29,7 @@
 <!--                         Body der HTML-Seite                      -->
 <!--******************************************************************-->
 <body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <!--                              Header                              -->
 <!--==================================================================-->
@@ -37,16 +38,16 @@
 <!--                               Logo                               -->
 <!---------------------------------------------------------------------->
 <a href="{{ site.baseurl }}/" class="logo">  <!-- zurück auf Homepage -->
- <img class="logo-img" src="{{ site.baseurl }}/img/logo.jpg" alt="Logo"/>
+ <img class="logo-img" src="{{ site.baseurl }}/img/logo.jpg" alt="Erler Motor Club" width="1492" height="140"/>
 </a>
 
 <!--                            Navigation                            -->
 <!---------------------------------------------------------------------->
 <input type="checkbox" id="responsive-nav">
 <label for="responsive-nav" class="responsive-nav-label">
-	<span>&#9776;</span> Navigation ein- oder ausblenden
+	<span aria-hidden="true">&#9776;</span> Navigation ein- oder ausblenden
 </label>
-<nav>
+<nav aria-label="Hauptnavigation">
   <a href="verein">Verein</a>
 	<a href="termine">Termine</a>
   <a href="ergebnisse">Ergebnisse</a>
@@ -69,14 +70,14 @@
   <h1>
   {{page.title}}               <!-- Seitentitel in der Box -->
   </h1>
-  <p>
-  {{page.description}}         <!-- Beschreibung der Seite (optional) -->
-  </p>
+  {% if page.description and page.description != "" %}
+  <p>{{ page.description }}</p>
+  {% endif %}
 </div>
 
 <!--                            Seitenkopf                            -->
 <!---------------------------------------------------------------------->
-<main class="main">
+<main class="main" id="inhalt">
   {{ content }}                <!-- Seiteninhalt -->
 </main>
 
@@ -91,7 +92,7 @@
 	</div>
 </footer>
 
-<div id="consent-banner" class="consent-banner" hidden>
+<div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookie-Einstellungen">
 	<div class="consent-banner-inner">
 		<p>
 			Statistik mit Google Analytics?

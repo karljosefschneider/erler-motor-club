@@ -166,6 +166,29 @@ button:-moz-focusring,
 html, body {
   width: 100%;
 }
+
+.skip-link {
+  position: absolute;
+  left: .75rem;
+  top: -3rem;
+  z-index: 30;
+  padding: .5rem .75rem;
+  background: #ffffff;
+  color: #00008b;
+  font-weight: bold;
+}
+
+.skip-link:focus {
+  top: .75rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.responsive-nav-label:focus-visible {
+  outline: 3px solid #00008b;
+  outline-offset: 2px;
+}
 body {
   min-height: auto;                    /* Mindesthöhe Browserfenster */
   background-color: lightgrey;         /* Hintergrundfarbe */
@@ -229,7 +252,20 @@ nav {
 }
 
 input#responsive-nav {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+input#responsive-nav:focus-visible + .responsive-nav-label {
+  outline: 3px solid gold;
+  outline-offset: 2px;
 }
 
 input#responsive-nav[type=checkbox]:checked ~ nav {
@@ -641,12 +677,23 @@ button {
 }
 
 .show-password-label input {
-  display: none;
+  margin-right: .35rem;
+}
+
+.password-box label[for="login-password"] {
+  display: block;
+  margin-top: 1rem;
 }
 
 
 /*          Anpassung der Inhalte an verschiedene Bildschirmgrößen            */
 /*----------------------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  nav a {
+    transition: none;
+  }
+}
+
 @media (min-width: 600px) {          /* für Bildschirme breiter 600 Pixel */
   body {
     font-size: 1rem;                 /* Schriftgröße anpassen */
